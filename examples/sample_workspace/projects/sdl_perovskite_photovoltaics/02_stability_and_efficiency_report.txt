@@ -1,0 +1,15 @@
+Perovskite Stability and Power Conversion Efficiency Report
+Date: 2026-01-29
+Project: sdl_perovskite_photovoltaics
+
+Cell vs. Mini-Module Performance
+Champion lab-scale solar cells (active area 0.09 cm2) fabricated with Cs0.15FA0.85PbI3 achieved a power conversion efficiency (PCE) of 23.8% under AM 1.5G reverse scan with a hysteresis index of 0.032.
+However, scaled mini-modules (active area 16 cm2) fabricated on the same automated coating line delivered a PCE of 19.4%, representing a 4.4 percentage-point scale-up loss attributed to sheet resistance and laser scribing dead area.
+
+Operational Stability Testing (ISOS-L-1)
+- Continuous 1-sun illumination T80 stability lifetime: 640 h at 25 °C (encapsulated)
+- Primary degradation pathway: interfacial ion migration and trace moisture ingress
+- Encapsulation requirement: glass-glass edge sealing with polyisobutylene barrier to mitigate lead leakage risk.
+
+Note on Reproducibility
+Reverse-to-forward scan deviation remained below 0.8 percentage points across five consecutive autonomous batches.

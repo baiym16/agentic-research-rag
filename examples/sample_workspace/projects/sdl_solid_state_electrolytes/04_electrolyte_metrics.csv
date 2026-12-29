@@ -1,0 +1,7 @@
+candidate_id,material_family,ionic_conductivity_mS_cm,electrochemical_window_V,air_stability,sintering_temp_C,cost_tier
+LLZO-Ta,Garnet Oxide,1.18,5.0,Moderate,1150,Medium
+LLZO-Nb,Garnet Oxide,0.82,4.8,Moderate,1180,Medium
+Li6PS5Cl,Argyrodites Sulfide,3.10,2.5,Low,550,High
+LATP,NASICON Oxide,0.65,4.2,High,900,Low
+LAGP,NASICON Oxide,0.48,4.3,High,880,Low
+Li3InCl6,Halide,1.45,4.1,Moderate,260,Very High

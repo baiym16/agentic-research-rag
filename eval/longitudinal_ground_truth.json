@@ -1,0 +1,41 @@
+{
+  "description": "Week-1 seeded facts and Week-2 incremental triage ground truth expectations.",
+  "week1_seed_records": [
+    {
+      "project_id": "sdl_solid_state_electrolytes",
+      "entity": "LLZO-Ta",
+      "metric_or_topic": "ionic conductivity",
+      "value": "1.18 mS/cm",
+      "claim": "Lab-scale 6 mm pellet measured 1.18 mS/cm at 25 C.",
+      "sources": ["01_llzo_synthesis_eln.md"],
+      "confidence": 0.85
+    },
+    {
+      "project_id": "sdl_perovskite_photovoltaics",
+      "entity": "Cs0.15FA0.85PbI3",
+      "metric_or_topic": "optical bandgap",
+      "value": "1.54 eV",
+      "claim": "Tauc plot bandgap baseline measured 1.54 eV.",
+      "sources": ["01_spincoating_protocol.md"],
+      "confidence": 0.84
+    },
+    {
+      "project_id": "sdl_perovskite_photovoltaics",
+      "entity": "Cs0.15FA0.85PbI3",
+      "metric_or_topic": "T80 stability",
+      "value": "640 h",
+      "claim": "Indoor ISOS-L-1 continuous illumination T80 lifetime is 640 h.",
+      "sources": ["02_stability_and_efficiency_report.txt"],
+      "confidence": 0.83
+    }
+  ],
+  "week2_expectations": {
+    "w2_01_llzo_duplicate_confirmation.md": "deduplicated",
+    "w2_02_llzo_conductivity_conflict.md": "conflict_flagged",
+    "w2_03_perovskite_t80_update_conflict.md": "conflict_flagged",
+    "w2_04_novel_sodium_electrolyte.md": "inserted",
+    "w2_05_novel_autonomous_xrd_agent.md": "inserted",
+    "w2_06_perovskite_bandgap_duplicate.md": "deduplicated",
+    "w2_07_low_signal_press_release.md": "filtered_out"
+  }
+}

@@ -1,0 +1,36 @@
+# Local secrets and paths
+.env
+.env.local
+
+# Internal planning spec (contains non-English background notes)
+PROJECT_SPEC.md
+
+# Private workspaces, indices, and memory databases
+data/private/
+data/indices/
+data/*.sqlite*
+*.faiss
+*.pkl
+*.sqlite
+*.sqlite3
+*.db
+outputs/
+runs/
+
+# Python / Packaging / IDE / OS
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.DS_Store
+.vscode/
+.idea/

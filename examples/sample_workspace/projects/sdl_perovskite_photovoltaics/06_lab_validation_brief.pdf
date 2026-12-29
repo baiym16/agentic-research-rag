@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 637 >>
+stream
+BT
+/F1 11 Tf
+50 760 Td
+16 TL
+(External Round-Robin Lab Validation Brief) Tj
+T* (Date: 2026-02-08) Tj
+T* (Project: sdl_perovskite_photovoltaics) Tj
+T* (Sample: Encapsulated Cs0.15FA0.85PbI3 solar cell \(0.09 cm2 active area\)) Tj
+T* (Certified external PCE \(AM 1.5G\): 22.9% \(+/- 0.4% inter-lab uncertainty\)) Tj
+T* (Comparison note: 0.9 percentage points below internal champion PCE of 23.8%.) Tj
+T* (Steady-state maximum power point tracking held 22.5% over 300 s.) Tj
+T* (Inter-lab verification confirms optical bandgap 1.54 eV and PL peak 805 nm.) Tj
+T* (Lead encapsulation barrier passed standard moisture-ingress screening.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000929 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+999
+%%EOF

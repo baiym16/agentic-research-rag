@@ -1,0 +1,19 @@
+Independent EIS Characterization Benchmark Report (Batch-S2)
+Date: 2026-01-24
+Project: sdl_solid_state_electrolytes
+Instrument: Solartron Frequency Response Analyzer (1 Hz to 7 MHz)
+
+Overview
+Scaled LLZO-Ta pellets (16 mm diameter, Batch-S2) prepared using the ELN-2026-041 recipe were independently evaluated across three replicate symmetric Li|LLZO-Ta|Li cells at 25 °C.
+
+Key Characterization Findings
+The measured bulk-plus-grain-boundary ionic conductivity of scaled LLZO-Ta pellets was 0.74 mS/cm at 25 °C, which is 37.3% lower than the 1.18 mS/cm value logged in ELN-2026-041 for small 6 mm lab pellets. Microstructure imaging revealed 4.8% residual porosity along with thin Li2CO3 surface passivation layers formed during sample transfer.
+
+Additional Electrochemical and Structural Metrics
+- Critical current density (CCD) before soft shorting: 0.85 mA/cm2 at 25 °C
+- XRD cubic garnet phase purity: 97.2% (minor La2Zr2O7 pyrochlore impurity: 2.8%)
+- Total area-specific resistance (ASR) at interface: 42 ohm*cm2
+- Inter-operator conductivity spread across three pellets: 0.69 to 0.79 mS/cm
+
+Recommendation
+Standardize transfer boxes under vacuum and apply rapid thermal surface polishing before reporting headline LLZO-Ta ionic conductivity values in external summaries.

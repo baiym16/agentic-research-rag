@@ -1,0 +1,7 @@
+formulation_id,solvent_system,annealing_temp_C,bandgap_eV,pce_pct,t80_h,plqy_pct
+PV-01,DMF/DMSO 80:20,110,1.54,23.8,640,18.2
+PV-02,DMSO/GBL 70:30,108,1.54,23.2,690,19.1
+PV-03,DMSO/GBL 65:35,112,1.55,22.9,710,18.6
+PV-04,DMF/DMSO 90:10,120,1.53,22.4,520,15.4
+PV-05,GBL/Ethanol 85:15,100,1.56,20.8,605,16.9
+PV-06,DMSO/GBL 60:40,115,1.55,22.1,670,17.8

@@ -1,0 +1,195 @@
+[
+  {
+    "id": "q01",
+    "category": "lexical",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "ELN-2026-041 Li6.5La3Zr1.5Ta0.5O12 ball-milled isopropanol calcined",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:01_llzo_synthesis_eln:c001"]
+  },
+  {
+    "id": "q02",
+    "category": "lexical",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Solartron 1 Hz to 7 MHz Batch-S2",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:02_characterization_benchmark:c000"]
+  },
+  {
+    "id": "q03",
+    "category": "lexical",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "La2Zr2O7 pyrochlore impurity 42 ohm*cm2 CCD",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:02_characterization_benchmark:c002"]
+  },
+  {
+    "id": "q04",
+    "category": "lexical",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Ta2O5 precursor Share_Pct 38 MgO setter plates",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:06_safety_and_cost_summary:c000"]
+  },
+  {
+    "id": "q05",
+    "category": "lexical",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Li6PS5Cl 3.10 Li3InCl6 1.45 LATP LAGP",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:04_electrolyte_metrics:c001"]
+  },
+  {
+    "id": "q06",
+    "category": "lexical",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "PV-02 PV-03 DMSO/GBL 70:30 65:35 plqy_pct",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:04_formulation_screening:c000"]
+  },
+  {
+    "id": "q07",
+    "category": "lexical",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "chlorobenzene antisolvent drop 12 s 4000 rpm 110 C",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:01_spincoating_protocol:c001"]
+  },
+  {
+    "id": "q08",
+    "category": "lexical",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Round-Robin 22.9% 300 s maximum power point tracking",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:06_lab_validation_brief:c000"]
+  },
+  {
+    "id": "q09",
+    "category": "semantic",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Why did internal voids and ambient passivation hurt ion mobility in larger discs?",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:02_characterization_benchmark:c001"]
+  },
+  {
+    "id": "q10",
+    "category": "semantic",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "What container material choice avoids foreign-element leaching during hot firing?",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:01_llzo_synthesis_eln:c003"]
+  },
+  {
+    "id": "q11",
+    "category": "semantic",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Where do delays and time-consuming wait stages limit unattended run speed?",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:03_autonomous_lab_throughput:c003"]
+  },
+  {
+    "id": "q12",
+    "category": "semantic",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "How is worker risk reduced through shielding, containment, and interlock protection?",
+    "gold_chunk_ids": ["sdl_solid_state_electrolytes:06_safety_and_cost_summary:c001"]
+  },
+  {
+    "id": "q13",
+    "category": "semantic",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Why does power output drop when enlarging active area toward panel dimensions?",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:02_stability_and_efficiency_report:c000"]
+  },
+  {
+    "id": "q14",
+    "category": "semantic",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Can eco-friendly benign liquids cut toxicity risk without sacrificing photovoltaic output?",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:03_multi_objective_bo_notes:c002"]
+  },
+  {
+    "id": "q15",
+    "category": "semantic",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "What containment barriers prevent leakage and aging failure during extended durability tests?",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:02_stability_and_efficiency_report:c001"]
+  },
+  {
+    "id": "q16",
+    "category": "semantic",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Which light absorption energy and glow wavelength summarize the optical thin-film reference?",
+    "gold_chunk_ids": ["sdl_perovskite_photovoltaics:01_spincoating_protocol:c002"]
+  },
+  {
+    "id": "q17",
+    "category": "multi_doc",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Compare ionic conductivity discrepancy between small lab ELN pellet and scaled characterization",
+    "gold_chunk_ids": [
+      "sdl_solid_state_electrolytes:01_llzo_synthesis_eln:c002",
+      "sdl_solid_state_electrolytes:02_characterization_benchmark:c001"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "multi_doc",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Pilot manufacturing tape-casting yield gap compared with lab ELN batch yield",
+    "gold_chunk_ids": [
+      "sdl_solid_state_electrolytes:05_scaleup_plan:c001",
+      "sdl_solid_state_electrolytes:01_llzo_synthesis_eln:c002"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "multi_doc",
+    "project_id": "sdl_solid_state_electrolytes",
+    "query": "Autonomous closed-loop Bayesian optimization iteration reduction and oxide throughput",
+    "gold_chunk_ids": [
+      "sdl_solid_state_electrolytes:03_autonomous_lab_throughput:c002"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "multi_doc",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Compare internal champion cell PCE versus external certified round-robin efficiency",
+    "gold_chunk_ids": [
+      "sdl_perovskite_photovoltaics:02_stability_and_efficiency_report:c000",
+      "sdl_perovskite_photovoltaics:06_lab_validation_brief:c000"
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "multi_doc",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "Multi-objective qEHVI screening balances PCE, T80 stability, and green solvent hazard",
+    "gold_chunk_ids": [
+      "sdl_perovskite_photovoltaics:03_multi_objective_bo_notes:c001",
+      "sdl_perovskite_photovoltaics:05_roadmap_slides:c001"
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "multi_doc",
+    "project_id": null,
+    "query": "Cross-project FAIR JSON metadata provenance linking robotic recipes to characterization spectra",
+    "gold_chunk_ids": [
+      "sdl_solid_state_electrolytes:03_autonomous_lab_throughput:c001",
+      "sdl_perovskite_photovoltaics:03_multi_objective_bo_notes:c003",
+      "sdl_perovskite_photovoltaics:05_roadmap_slides:c002"
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "multi_doc",
+    "project_id": null,
+    "query": "Autonomous daily screening throughput across oxide furnace and perovskite spin-coating labs",
+    "gold_chunk_ids": [
+      "sdl_solid_state_electrolytes:03_autonomous_lab_throughput:c002",
+      "sdl_perovskite_photovoltaics:01_spincoating_protocol:c002",
+      "sdl_perovskite_photovoltaics:05_roadmap_slides:c000"
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "multi_doc",
+    "project_id": "sdl_perovskite_photovoltaics",
+    "query": "How does multi-fidelity PL screening feed recipe UUIDs into conflict-aware memory?",
+    "gold_chunk_ids": [
+      "sdl_perovskite_photovoltaics:05_roadmap_slides:c001",
+      "sdl_perovskite_photovoltaics:05_roadmap_slides:c002"
+    ]
+  }
+]
