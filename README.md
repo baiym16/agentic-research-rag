@@ -86,7 +86,7 @@ arr audit-style outputs/diligence_pack.md
 # Export SQLite memory as FAIR JSON
 arr export-memory --output outputs/fair_memory.json
 
-# Reproduce all 5 quantitative benchmarks
+# Run the 5-suite evaluation harness (uses .env live providers if set, else offline mock regression)
 python eval/run_eval.py
 ```
 
@@ -145,57 +145,21 @@ Start the stdio MCP server with `arr serve-mcp` (or `agentic-research-mcp`), com
 
 ---
 
-## Quantitative Evaluation Benchmarks
+## Evaluation Harness & Offline Release Scope
 
-Reproducible with `python eval/run_eval.py` (isolated temporary directory, public sandbox, deterministic `mock` provider; outputs saved to `eval/results/`).
+This public repository is shared as an **offline-first, zero-API-key reference implementation** so reviewers and practitioners can inspect the architecture, run all 22 automated unit/integration tests, and exercise all three primary-market research workflows reproducibly without external credentials.
 
-### 1. Retrieval Benchmark (`BM25` vs. `Dense` vs. `Hybrid RRF`, n = 24)
+> **Why no static benchmark scores are committed here:** The default `mock` provider uses deterministic synthesis rules and a fixed lexicon/hash projection strictly for offline regression testing — not a trained language model or neural embedding model. Reporting mock-provider outputs as empirical performance metrics would be misleading, so pre-computed mock score tables and `eval/results/` artifacts are intentionally excluded from this repository.
 
-| Mode | Recall@1 | Recall@3 | Recall@5 | MRR | Lexical R@3 | Semantic R@3 | Multi-Doc R@3 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `bm25` | 0.667 | 0.917 | 0.917 | 0.792 | 1.000 | 0.750 | 1.000 |
-| `dense` | 0.667 | 0.875 | 0.917 | 0.765 | 0.625 | 1.000 | 1.000 |
-| **`hybrid`** | **0.750** | **0.917** | **0.958** | **0.828** | 0.875 | 0.875 | **1.000** |
+The complete 5-suite evaluation harness (`eval/run_eval.py`) is included and automatically reads whichever live `LLM_PROVIDER` and `EMBEDDING_PROVIDER` you configure in `.env` (OpenAI-compatible APIs, DeepSeek, Ollama, or local `sentence-transformers`). Running `python eval/run_eval.py` writes Markdown and JSON reports locally to `eval/results/` (gitignored):
 
-### 2. Groundedness & Provenance Audit (Final Output, n = 6)
-
-| Citation Coverage | Valid Citation ID Rate | Unsupported-Claim Rate |
-|---:|---:|---:|
-| 100.0% | 100.0% | 0.0% |
-
-### 3. Closed-Loop Critic Ablation (`Iteration 1` vs. `Final Iteration`, n = 6)
-
-| Metric | Iteration 1 (Single-Pass) | Final (Closed-Loop Critic) | Delta |
-|---|---:|---:|---:|
-| Citation Coverage | 70.6% | 100.0% | +29.4% |
-| Unsupported-Claim Rate | 29.4% | 0.0% | -29.4% |
-| Contradiction Detection Rate | 50.0% | 83.3% | +33.3% |
-| Gap Repair Rate | — | 83.3% | — |
-| Avg Iterations | 1.00 | 2.17 | +1.17 |
-| Avg Latency (ms) | 1.04 | 2.35 | +1.31 |
-| Avg Tokens | 654.8 | 2234.5 | +1579.7 |
-
-### 4. Longitudinal Incremental Update (`Week 1 -> Week 2`, n = 7)
-
-| Metric | Value |
-|---|---:|
-| Overall Accuracy | 100.0% |
-| Deduplication Accuracy | 100.0% |
-| New-Fact Insertion Accuracy | 100.0% |
-| Conflict-Flagging Precision | 100.0% |
-| Conflict-Flagging Recall | 100.0% |
-| Low-Signal Filter Accuracy | 100.0% |
-
-### 5. AI Primary-Market VC Governance & Style Conservation
-
-| Metric | Value |
-|---|---:|
-| 6-Layer AI Sub-Sector Accuracy | 100.0% |
-| Target-vs-Peer Leak Rate | 0.0% |
-| Tier-4 Rumor Hard-Gate Block Rate | 100.0% |
-| Institutional Style Rule Catch Rate | 100.0% |
-| Numeric & Citation Conservation | PASSED |
-| Non-Advocacy Violation Caught | YES |
+| Suite | Dataset / Scope | Metrics Computed |
+|---|---|---|
+| **1. Retrieval Comparison** | `eval/benchmark_qa.json` (24 lexical, semantic & multi-doc QA pairs) | `Recall@1`, `Recall@3`, `Recall@5`, `MRR` across `BM25`, `Dense`, and `Hybrid (RRF)` |
+| **2. Groundedness & Provenance** | 6 multi-document research tasks | Citation coverage, valid `chunk_id` rate, unsupported-claim rate |
+| **3. Closed-Loop Critic Ablation** | `Iteration 1` (single-pass) vs. `Final` (post-retry) | Coverage delta, unsupported-claim delta, contradiction detection, gap repair rate, latency & tokens |
+| **4. Longitudinal Incremental Update** | `eval/longitudinal_ground_truth.json` (`Week 1 → Week 2`, 7 items) | Deduplication accuracy, new-fact insertion, conflict precision/recall, low-signal filtering |
+| **5. AI VC Governance & Style Conservation** | 6 synthetic stack scenarios, peer-isolation fixture, Tier-4 rumor & styled draft | 6-layer sub-sector accuracy, target-vs-peer leak rate, Tier-4 block rate, style rule catch rate, numeric & citation conservation |
 
 ---
 
@@ -227,8 +191,7 @@ agentic-research-rag/
 ├── eval/
 │   ├── benchmark_qa.json          # 24 curated lexical, semantic & multi-doc QA pairs
 │   ├── longitudinal_ground_truth.json
-│   ├── run_eval.py                # Reproducible 5-suite benchmark runner
-│   └── results/                   # Generated Markdown + JSON benchmark reports
+│   └── run_eval.py                # 5-suite harness (writes local eval/results/, gitignored)
 └── tests/
     ├── test_rag.py
     ├── test_memory.py

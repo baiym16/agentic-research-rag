@@ -19,7 +19,7 @@ from mcp_server.server import ResearchMCPService
 from src.agent.graph import ResearchAgent
 from src.agent.style_auditor import audit_and_polish_style
 from src.config import REPO_ROOT, get_settings
-from src.llm.client import MockLLMProvider
+from src.llm.client import build_llm_provider
 from src.schemas import (
     CriticAblationMetrics,
     EvalReport,
@@ -119,7 +119,7 @@ def _evaluate_retrieval(svc: ResearchMCPService, qa_items: list[dict[str, Any]])
 def _evaluate_agent_and_ablation(
     svc: ResearchMCPService,
 ) -> tuple[GroundednessMetrics, CriticAblationMetrics]:
-    llm = MockLLMProvider()
+    llm = build_llm_provider(svc.settings)
     agent = ResearchAgent(svc, llm, max_retries=2)
 
     i1_cov = f_cov = 0.0
@@ -191,13 +191,13 @@ def _evaluate_agent_and_ablation(
 
 def _evaluate_longitudinal(tmp_dir: Path) -> LongitudinalMetrics:
     gt = json.loads(LONGITUDINAL_PATH.read_text(encoding="utf-8"))
-    settings = get_settings(
-        workspace_data_dir="",
-        index_dir=str(tmp_dir / "long_idx"),
-        memory_db_path=str(tmp_dir / "long_mem.sqlite3"),
-        llm_provider="mock",
-        embedding_provider="mock",
-        arxiv_offline_mode=True,
+    base = get_settings()
+    settings = base.model_copy(
+        update={
+            "workspace_data_dir": "",
+            "index_dir": str(tmp_dir / "long_idx"),
+            "memory_db_path": str(tmp_dir / "long_mem.sqlite3"),
+        }
     )
     svc = ResearchMCPService(settings=settings)
     svc.ensure_indexed()
@@ -331,18 +331,36 @@ def _evaluate_vc_governance(tmp_dir: Path) -> dict[str, Any]:
 
 
 def _render_markdown(report: EvalReport) -> str:
+    is_mock = "mock" in report.provider.lower()
+    title = (
+        "# Evaluation Harness Output (Offline Mock Regression)"
+        if is_mock
+        else "# Quantitative Evaluation Benchmark Report"
+    )
     lines = [
-        "# Quantitative Evaluation Benchmark Report",
+        title,
         "",
-        f"- **Generated at (UTC):** `{report.generated_at}`",
-        f"- **Provider:** `{report.provider}`",
-        "- **Workspace:** Public sandbox (`examples/sample_workspace/`)",
-        "",
-        "## 1. Retrieval Benchmark (`BM25` vs. `Dense` vs. `Hybrid RRF`)",
-        "",
-        "| Mode | Queries | Recall@1 | Recall@3 | Recall@5 | MRR | Lexical R@3 | Semantic R@3 | Multi-Doc R@3 |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
+    if is_mock:
+        lines.extend(
+            [
+                "> **Notice:** Generated with deterministic offline mock provider(s) for CI regression testing only — "
+                "not empirical model benchmarks. Configure a live LLM and embedding backend in `.env` to obtain empirical scores.",
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            f"- **Generated at (UTC):** `{report.generated_at}`",
+            f"- **Provider:** `{report.provider}`",
+            "- **Workspace:** Public sandbox (`examples/sample_workspace/`)",
+            "",
+            "## 1. Retrieval Benchmark (`BM25` vs. `Dense` vs. `Hybrid RRF`)",
+            "",
+            "| Mode | Queries | Recall@1 | Recall@3 | Recall@5 | MRR | Lexical R@3 | Semantic R@3 | Multi-Doc R@3 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
     for r in report.retrieval:
         lex = r.by_category.get("lexical", {}).get("recall_at_3", 0.0)
         sem = r.by_category.get("semantic", {}).get("recall_at_3", 0.0)
@@ -429,20 +447,23 @@ def _render_markdown(report: EvalReport) -> str:
 
 
 def run_all_benchmarks(output_dir: Path | str = "eval/results") -> EvalReport:
-    """Execute all 4 benchmark suites and save Markdown + JSON artifacts."""
+    """Execute all 5 evaluation suites using configured `.env` providers (or mock fallback)."""
     out_dir = Path(output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     qa_items = json.loads(QA_PATH.read_text(encoding="utf-8"))
 
+    base = get_settings()
+    llm_label = f"{base.llm_provider} ({base.llm_model})" if base.llm_provider != "mock" else "mock"
+    provider_summary = f"llm={llm_label}, embedding={base.embedding_provider}"
+
     with tempfile.TemporaryDirectory(prefix="arr_eval_") as tmp:
         tmp_dir = Path(tmp)
-        settings = get_settings(
-            workspace_data_dir="",
-            index_dir=str(tmp_dir / "idx"),
-            memory_db_path=str(tmp_dir / "mem.sqlite3"),
-            llm_provider="mock",
-            embedding_provider="mock",
-            arxiv_offline_mode=True,
+        settings = base.model_copy(
+            update={
+                "workspace_data_dir": "",
+                "index_dir": str(tmp_dir / "idx"),
+                "memory_db_path": str(tmp_dir / "mem.sqlite3"),
+            }
         )
         svc = ResearchMCPService(settings=settings)
         svc.ensure_indexed()
@@ -453,7 +474,7 @@ def run_all_benchmarks(output_dir: Path | str = "eval/results") -> EvalReport:
         vc_governance = _evaluate_vc_governance(tmp_dir)
 
     report = EvalReport(
-        provider="mock",
+        provider=provider_summary,
         retrieval=retrieval,
         groundedness=groundedness,
         critic_ablation=ablation,

@@ -16,6 +16,7 @@ data/*.sqlite*
 *.db
 outputs/
 runs/
+eval/results/
 
 # Python / Packaging / IDE / OS
 __pycache__/
